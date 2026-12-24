@@ -27,7 +27,7 @@ h1 em,h2 em,.serif{font-family:var(--serif);font-style:italic;font-weight:400}
 /* side menu like Legacy ARM */
 .side{padding:18px 14px;gap:20px;background:var(--side-bg)}
 .brand b{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em}
-.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:none;border:1px solid var(--line-2);border-radius:20px;padding:1px 8px;display:inline-block;margin-top:4px}
+.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;text-transform:lowercase;color:var(--side-muted);white-space:nowrap;display:block;margin-top:5px}
 .mark{width:32px;height:32px}
 .new-btn{border-radius:999px;padding:10px 16px;text-align:center;font-weight:600;letter-spacing:0}
 .new-btn:hover{filter:brightness(1.08)}
