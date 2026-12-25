@@ -1,6 +1,7 @@
 // ProgramFit shell: one sign-in shared with Legacy ARM, ProgramFit storage on Supabase,
 // and the bridge that runs and syncs reports for Legacy ARM athletes.
 import { SUPABASE_URL, SUPABASE_KEY, ARM_URL, V } from './config.js';
+import { mountApps } from './legacy-apps.js';
 
 const DEMO = new URLSearchParams(location.search).has('demo');
 const sb = DEMO ? window.__pfDemoClient() : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
@@ -243,6 +244,7 @@ function renderDock() {
   d.innerHTML = `${a ? `<button class="btn primary" type="button" data-d="sync">${a.legacyId ? 'Sync to Legacy ARM' : 'Sync to Legacy ARM'}</button>` : ''}
     ${a?.legacyId ? `<a class="btn" href="${ARM_URL}#a-${encodeURIComponent(a.legacyId)}">Open in Legacy ARM</a>` : `<a class="btn" href="${ARM_URL}">Legacy ARM</a>`}
     <button class="btn" type="button" data-d="menu" aria-label="Account">${esc((ME.name || ME.email || '?').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase())}</button>`;
+  mountApps(d, 'pf', { up: true });
 }
 function menu() {
   const bg = document.createElement('div'); bg.className = 'pf-modal-bg';
